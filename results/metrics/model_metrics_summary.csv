@@ -1,0 +1,10 @@
+model,split,rmse,mae,r2,bias,n_samples
+Random Forest,CV,3.1171,,,, 
+Random Forest,Test,3.6638,2.6540,0.4882,0.0391,1302
+XGBoost,CV,3.1241,,,,
+XGBoost,Test,3.7108,2.7076,0.4750,0.0973,1302
+Random Forest,Wet Season,3.506,2.545,0.474,0.033,644
+Random Forest,Dry Season,3.812,2.760,0.462,0.045,658
+Random Forest,Extreme Cool,7.863,6.686,,6.305,103
+Random Forest,Moderate Cool,2.594,2.005,,0.462,855
+Random Forest,Positive UHI,3.946,3.061,,-2.888,344

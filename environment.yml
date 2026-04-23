@@ -1,0 +1,31 @@
+name: uhi-makassar
+channels:
+  - conda-forge
+  - defaults
+
+dependencies:
+  - python=3.10
+  - numpy>=1.24
+  - pandas>=2.0
+  - scipy>=1.11
+  - scikit-learn>=1.3
+  - xgboost>=2.0
+  - imbalanced-learn>=0.11
+  - rasterio>=1.3
+  - geopandas>=0.14
+  - shapely>=2.0
+  - pyproj>=3.6
+  - fiona>=1.9
+  - libpysal>=4.9
+  - esda>=2.5
+  - matplotlib>=3.7
+  - seaborn>=0.13
+  - folium>=0.15
+  - jupyter>=1.0
+  - jupyterlab>=4.0
+  - ipykernel>=6.25
+  - tqdm>=4.66
+  - joblib>=1.3
+  - pip
+  - pip:
+      - shap>=0.43.0
