@@ -5,7 +5,7 @@
 
 ## 1. Study Area
 
-**Makassar City** (Kota Makassar) is the capital of South Sulawesi Province, Indonesia, and the largest city in Eastern Indonesia with a population of approximately 1.8 million. The city is situated at the southwestern tip of Sulawesi Island, bordered by the Makassar Strait to the west.
+**Makassar City** (Kota Makassar) is the capital of South Sulawesi Province, Indonesia, and the largest city in Eastern Indonesia with a population of approximately 1.4 million (Badan Pusat Statistik Indonesia, 2024) and still increasing. The city is situated at the southwestern tip of Sulawesi Island, bordered by the Makassar Strait to the west.
 
 **Key geographic characteristics relevant to UHI:**
 - **Coastal position:** Direct exposure to sea breeze from Makassar Strait moderates urban temperatures, especially in dry season

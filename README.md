@@ -30,12 +30,12 @@
 
 ## 🔍 Overview
 
-This project presents a **full GeoAI pipeline** for mapping and predicting Urban Heat Island (UHI) intensity across Makassar City, Indonesia — one of the fastest-growing coastal metropolises in Eastern Indonesia — using **Landsat 9 imagery, Google Earth Engine, and ensemble machine learning**.
+This project presents a **full GeoAI pipeline** for mapping and predicting Urban Heat Island (UHI) intensity across Makassar City, Indonesia as one of the fastest-growing coastal metropolises in Eastern Indonesia, using **Landsat 9 imagery, Google Earth Engine, and ensemble machine learning**.
 
 UHI is defined here as the **Land Surface Temperature (LST) difference between urban pixels and a dynamic rural baseline**, computed monthly from January to November 2024 (9 valid months after cloud filtering).
 
 **Why Makassar?**
-Makassar is a tropical coastal city (~1.8M population) with rapid urban expansion in districts like Biringkanaya and Tamalanrea, significant fish pond (*tambak*) ecosystems, and a strong monsoon climate — making it an ideal case study for understanding how **seasonality interacts with urban morphology** to drive UHI dynamics in tropical Southeast Asia.
+Makassar is a tropical coastal city with rapid urban expansion in districts like Biringkanaya and Tamalanrea, significant fish pond (*tambak*) ecosystems, and a strong monsoon climate making it an ideal case study for understanding how **seasonality interacts with urban morphology** to drive UHI dynamics in tropical Southeast Asia.
 
 ---
 
@@ -200,7 +200,7 @@ UHI (°C) = LST_pixel − mean(LST_rural)
 
 ### 3. Spatial Cross-Validation
 
-**Spatial Block CV** was used instead of random k-fold to prevent spatial data leakage — adjacent pixels share spectral autocorrelation that would artificially inflate model performance.
+**Spatial Block CV** was used instead of random k-fold to prevent spatial data leakage. Adjacent pixels share spectral autocorrelation that would artificially inflate model performance.
 
 - 124 spatial blocks (~78 samples/block)
 - 80/20 train-test split → 99 train blocks, 25 test blocks
