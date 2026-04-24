@@ -1,0 +1,4 @@
+Segment,N,RMSE,MAE,Bias
+Extreme Cool  (< -10°C),103,8.003,6.801,6.31
+Moderate Cool (-10–0°C),855,2.695,2.096,0.468
+Positive UHI  (≥  0°C),344,3.858,3.002,-2.684

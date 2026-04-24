@@ -1,0 +1,5 @@
+Metric,Random Forest,XGBoost
+RMSE (°C),3.6638,3.7108
+MAE (°C),2.654,2.7076
+R²,0.4882,0.475
+Bias (°C),0.0391,0.0973

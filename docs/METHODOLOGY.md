@@ -9,7 +9,6 @@
 
 **Key geographic characteristics relevant to UHI:**
 - **Coastal position:** Direct exposure to sea breeze from Makassar Strait moderates urban temperatures, especially in dry season
-- **Low elevation:** Almost entirely below 50m ASL (mean ~10m), creating negligible orographic effects
 - **Fish pond (tambak) landscape:** Large areas of aquaculture ponds in eastern districts (Biringkanaya, Tamalanrea) act as evaporative cooling surfaces
 - **Rapid urbanization:** Biringkanaya and Tamalanrea have seen significant conversion of tambak to built-up area in the 2015–2024 period
 - **Monsoon climate:** Strong wet season (Nov–Mar) / dry season (May–Oct) contrast driven by the Australian-Asian monsoon system
@@ -26,7 +25,6 @@
 - **Temporal coverage:** 16-day revisit cycle; monthly compositing averages 1–3 clean scenes per month
 - **Radiometric quality:** C02 L2 products include surface reflectance correction and quality flags (QA_PIXEL)
 
-**Why not MODIS?** MODIS LST (MOD11A1) provides daily coverage but at 1km resolution — insufficient for intra-urban UHI mapping where heterogeneity occurs at 30–200m scales.
 
 ### 2.2 Cloud Masking Strategy
 
@@ -39,7 +37,7 @@ function maskL9clouds(image) {
 }
 ```
 
-Both cloud AND cloud shadow must be absent — a conservative approach that sacrifices some coverage for radiometric accuracy. This resulted in **3 excluded months** (February, March, December) due to insufficient clean pixels during the wet season peak.
+Both cloud AND cloud shadow must be absent a conservative approach that sacrifices some coverage for radiometric accuracy. This resulted in **2 excluded months** (February, March) due to insufficient clean pixels during the wet season peak.
 
 ### 2.3 LST Conversion
 
@@ -87,7 +85,7 @@ Before sampling, the study area was stratified into **6 land surface clusters** 
 var clusterer = ee.Clusterer.wekaKMeans(6).train(training);
 ```
 
-This ensures proportional representation of all land cover types — without stratification, random sampling would heavily oversample the most spatially dominant class (suburban/mixed urban in Makassar's case), creating training bias.
+This ensures proportional representation of all land cover types without stratification, random sampling would heavily oversample the most spatially dominant class (suburban/mixed urban in Makassar's case), creating training bias.
 
 ---
 
@@ -95,7 +93,7 @@ This ensures proportional representation of all land cover types — without str
 
 ### 3.1 Temporal Encoding
 
-Month integers (1–12) are cyclical — December and January are temporally adjacent but numerically distant. Linear encoding fails to represent this. Sine-cosine transformation preserves cyclical distance:
+Month integers (1–12) are cyclical December and January are temporally adjacent but numerically distant. Linear encoding fails to represent this. Sine-cosine transformation preserves cyclical distance:
 
 ```python
 df['month_sin'] = np.sin(2 * np.pi * df['month'] / 12)
@@ -140,7 +138,7 @@ Total retained: 9,692 samples
 ```
 
 Undersampling was preferred over SMOTE because:
-- The dry season samples are not "missing" — they're genuinely more numerous
+- The dry season samples are not "missing". They're genuinely more numerous
 - SMOTE can introduce synthetic points with unrealistic feature combinations in geospatial data
 - Sufficient data remains after undersampling (9,692 samples) for robust training
 
@@ -229,7 +227,7 @@ shap_values = explainer.shap_values(X_test)
 
 **Key interpretations:**
 
-- **`month_cos` dominance (0.913°C):** Confirms that monsoon phase is the primary driver of UHI variability in Makassar — more important than any landscape variable. High `month_cos` (near +1 = Dec/Jan = wet season) contributes positively to UHI; low values (near −1 = June = dry season) push UHI negative as rural LST surges under dry conditions.
+- **`month_cos` dominance (0.913°C):** Confirms that monsoon phase is the primary driver of UHI variability in Makassar, more important than any landscape variable. High `month_cos` (near +1 = Dec/Jan = wet season) contributes positively to UHI; low values (near −1 = June = dry season) push UHI negative as rural LST surges under dry conditions.
 
 - **`imperv_frac` (0.833°C):** Near-monotonic positive relationship — more impervious surface = higher UHI contribution. Critical for urban planning: targeted greening in high-imperviousness zones (Panakkukang, Biringkanaya commercial) would yield measurable UHI reduction.
 
@@ -273,8 +271,8 @@ moran = Moran(residuals, w)
 # Result: I = 0.257, p = 0.001
 ```
 
-A significant positive Moran's I (0.257) indicates that the model's errors are spatially clustered — nearby test points tend to have errors of the same sign. This implies that at least one spatially structured variable relevant to UHI is missing from the feature set (likely urban morphology / 3D building data or localized wind patterns from the Makassar Strait).
+A significant positive Moran's I (0.257) indicates that the model's errors are spatially clustered, nearby test points tend to have errors of the same sign. This implies that at least one spatially structured variable relevant to UHI is missing from the feature set (likely urban morphology / 3D building data or localized wind patterns from the Makassar Strait).
 
 ---
 
-*Last updated: 2024 | Contact: [your.email@example.com]*
+*Last updated: 2026 | Contact: [andifatimah.work@gmail.com]*

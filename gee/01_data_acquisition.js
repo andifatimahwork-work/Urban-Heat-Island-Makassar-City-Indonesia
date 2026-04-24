@@ -10,7 +10,7 @@ Map.centerObject(roi, 11);
 Map.addLayer(roi, {color: 'red'}, 'Batas Admin GADM');
 
 
-// ── STEP 2 · Cloud mask ───────────────────────────────────────────
+// STEP 2 · Cloud mask
 function maskL9clouds(image) {
   var qa = image.select('QA_PIXEL');
   var cloudShadow = qa.bitwiseAnd(1 << 3).eq(0);
@@ -18,7 +18,7 @@ function maskL9clouds(image) {
   return image.updateMask(cloudShadow.and(cloud));
 }
 
-// ── STEP 3 · Scale factors ────────────────────────────────────────
+// STEP 3 · Scale factors
 function applyScaleFactors(image) {
   var optical = image.select('SR_B.')
     .multiply(0.0000275).add(-0.2);
@@ -26,13 +26,13 @@ function applyScaleFactors(image) {
   var thermal = image.select('ST_B10')
     .multiply(0.00341802).add(149.0)
     .subtract(273.15)
-    .rename('LST');           // ← renamed here, not in addIndices
+    .rename('LST');           // renamed here, not in addIndices
   return image
     .addBands(optical, null, true)
     .addBands(thermal, null, true);
 }
 
-// ── STEP 4 · Monthly composites ───────────────────────────────────
+// STEP 4 · Monthly composites
 var startYear = 2024;
 var months    = ee.List.sequence(1, 12);
 
@@ -60,8 +60,8 @@ var monthlyComposites = months.map(function(m) {
   var filtered = raw.filterDate(start, end);
   var count    = filtered.size();
 
-  // If 0 scenes → return a blank placeholder image tagged with month
-  // If ≥ 1 scene → return normal median composite
+  // If 0 scenes, return a blank placeholder image tagged with month
+  // If ≥ 1 scene, return normal median composite
   var comp = ee.Algorithms.If(
     count.gt(0),
     filtered.median().clip(roi).set({month: m, year: startYear, valid: 1}),
@@ -76,11 +76,11 @@ var monthlyComposites = months.map(function(m) {
 
 var monthlyList = ee.ImageCollection(monthlyComposites);
 
-// ── FILTER OUT invalid (empty) months before any further processing
+// FILTER OUT invalid (empty) months before any further processing
 var monthlyValid = monthlyList.filter(ee.Filter.eq('valid', 1));
 print('Valid months count:', monthlyValid.size()); // should be < 12 if March=0
 
-// ── STEP 5 · Indices — use monthlyValid ──────────────────────────
+// STEP 5 · Indices — use monthlyValid
 function addIndices(image) {
   var green = image.select('SR_B3');
   var red   = image.select('SR_B4');
@@ -101,13 +101,13 @@ function addIndices(image) {
 
 var monthlyWithIndices = monthlyValid.map(addIndices);
 
-// ── STEP 6 · NDVI std — over valid months only ───────────────────
+// STEP 6 · NDVI std — over valid months only 
 var ndviStd = monthlyWithIndices.select('NDVI')
   .reduce(ee.Reducer.stdDev())
   .rename('NDVI_std')
   .clip(roi);
 
-// ── STEP 7 · Static layers ────────────────────────────────────────
+// STEP 7 · Static layers
 var worldCover = ee.ImageCollection('ESA/WorldCover/v200')
   .first().select('Map').clip(roi);
 
@@ -132,7 +132,7 @@ var monthlyFull = monthlyWithIndices.map(function(img) {
   return img.addBands(staticStack);
 });
 
-// ── STEP 8 · UHI computation (FIX: use 'LST' band name) ──────────
+// STEP 8 · UHI computation (FIX: use 'LST' band name) 
 function computeUHI(image) {
   var lst  = image.select('LST');   // ← correct: 'LST' not 'ST_B10'
   var ndvi = image.select('NDVI');
@@ -170,12 +170,12 @@ function computeUHI(image) {
 
 var monthlyFull = monthlyFull.map(computeUHI);
 
-// ── Additional filter: remove months where rural px count = 0 ────
+// Additional filter: remove months where rural px count = 0
 var monthlyFull = monthlyFull.filter(
   ee.Filter.gt('rural_px_count', 200)
 );
 
-// ── STEP 9 · Print QC (run this FIRST before sampling) ───────────
+// STEP 9 · Print QC (run this FIRST before sampling)
 print('Final valid months:', monthlyFull.size());
 print('Valid month numbers:', monthlyFull.aggregate_array('month'));
 
@@ -184,9 +184,8 @@ print('Rural px count per month:',
 print('Mean rural LST per month:',
   monthlyFull.aggregate_array('mean_rural_lst'));
 
-// ════════════════════════════════════════════════════════════════
-// STEP 10 · K-MEANS CLUSTERING
-// ════════════════════════════════════════════════════════════════
+
+// STEP 10 · K-Means Clustering
 
 var ndviMean     = monthlyFull.select('NDVI').mean().rename('NDVI_mean');
 var ndbiMean     = monthlyFull.select('NDBI').mean().rename('NDBI_mean');
@@ -205,9 +204,8 @@ var clusterMap = clusterInput.cluster(clusterer).rename('cluster');
 Map.addLayer(clusterMap.randomVisualizer(), {}, 'Land Surface Clusters');
 print('Cluster map ready ✓');
 
-// ════════════════════════════════════════════════════════════════
-// STEP 11 · STRATIFIED SAMPLING + CSV EXPORT
-// ════════════════════════════════════════════════════════════════
+
+// STEP 11 · Stratified Sampling + CSV Export
 
 var bandList = [
   'NDVI', 'NDBI', 'MNDWI', 'NDBI_focal', 'NDVI_std',
@@ -230,7 +228,7 @@ var allSamples = monthlyFull.map(function(img) {
     });
 
   return pts.map(function(f) {
-    // ── Explicitly extract lon/lat as properties ──
+    // Explicitly extract lon/lat as properties
     var coords = f.geometry().coordinates();
     return f.set({
       month: m,
@@ -248,10 +246,7 @@ Export.table.toDrive({
   fileFormat:  'CSV'
 });
 
-// ════════════════════════════════════════════════════════════════
-// STEP 12 · MONTHLY RASTER EXPORT
-// ════════════════════════════════════════════════════════════════
-
+// STEP 12 · Monthly Raster Export
 // Valid months explicitly listed — no .getInfo() to avoid timeout
 var validMonths = [1, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 
@@ -261,8 +256,8 @@ validMonths.forEach(function(m) {
   );
   Export.image.toDrive({
     image: img.select([
-      'SR_B3',  // band index 0 → Green
-      'SR_B6',  // band index 1 → SWIR1
+      'SR_B3',  // band index 0 (Green)
+      'SR_B6',  // band index 1 (SWIR1)
       'LST',    // band index 2
       'UHI',    // band index 3
       'NDVI',   // band index 4
@@ -277,7 +272,7 @@ validMonths.forEach(function(m) {
   });
 });
 
-// ── Export static layers as a single multi-band raster ────────────
+// Export static layers as a single multi-band raster
 var staticExport = ndviStd
   .addBands(impervious)
   .addBands(distWater)
@@ -293,4 +288,4 @@ Export.image.toDrive({
   crs:         'EPSG:32750',
   maxPixels:   1e9
 });
-print('All export tasks submitted — go to Tasks tab ✓');
+print('All export tasks submitted: go to Tasks tab');

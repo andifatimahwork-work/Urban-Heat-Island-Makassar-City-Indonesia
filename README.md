@@ -235,7 +235,7 @@ CV RMSE: 3.124°C | Test RMSE: 3.711°C
 
 ```bash
 # Clone repository
-git clone https://github.com/YOUR_USERNAME/UHI-Makassar-2024.git
+git clone https://github.com/andifatimahwork-work/UHI-Makassar-2024.git
 cd UHI-Makassar-2024
 
 # Option A: pip
@@ -366,12 +366,12 @@ If you use this work or code, please cite:
 
 ```bibtex
 @misc{uhimakassar2024,
-  author    = {[Your Name]},
+  author    = {[Andi Fatimah]},
   title     = {Urban Heat Island Mapping — Makassar City 2024:
                A GeoAI End-to-End Pipeline},
   year      = {2024},
   publisher = {GitHub},
-  url       = {https://github.com/YOUR_USERNAME/UHI-Makassar-2024}
+  url       = {https://github.com/andifatimahwork-work/UHI-Makassar-2024}
 }
 ```
 

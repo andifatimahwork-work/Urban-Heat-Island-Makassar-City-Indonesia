@@ -1,8 +1,7 @@
-# ============================================================
 # .gitignore — UHI Makassar 2024
-# ============================================================
 
-# ── Python ───────────────────────────────────────────────────
+
+# Python
 __pycache__/
 *.py[cod]
 *$py.class
@@ -16,7 +15,7 @@ dist/
 pip-log.txt
 pip-delete-this-directory.txt
 
-# ── Virtual Environments ─────────────────────────────────────
+# Virtual Environments
 .env
 .venv
 env/
@@ -26,13 +25,13 @@ env.bak/
 venv.bak/
 .conda/
 
-# ── Jupyter Notebooks ────────────────────────────────────────
+# Jupyter Notebooks
 .ipynb_checkpoints/
 */.ipynb_checkpoints/*
 profile_default/
 ipython_config.py
 
-# ── Data Files (too large for GitHub) ────────────────────────
+# Data Files (too large for GitHub)
 # Raw GeoTIFF exports from GEE
 data/raw/*.tif
 data/raw/*.TIF
@@ -42,13 +41,13 @@ data/raw/*.csv
 data/processed/*.tif
 data/processed/*.npy
 
-# ── Model Files ──────────────────────────────────────────────
+# Model Files
 models/*.pkl
 models/*.joblib
 models/*.json
 models/*.ubj
 
-# ── OS Files ─────────────────────────────────────────────────
+# OS Files 
 .DS_Store
 .DS_Store?
 ._*
@@ -58,29 +57,29 @@ ehthumbs.db
 Thumbs.db
 desktop.ini
 
-# ── IDEs ─────────────────────────────────────────────────────
+# IDEs
 .idea/
 .vscode/
 *.swp
 *.swo
 *~
 
-# ── Google Earth Engine ──────────────────────────────────────
+# Google Earth Engine
 # GEE auth files (never commit credentials)
 .config/earthengine/
 credentials
 private-key.json
 service-account*.json
 
-# ── Logs ─────────────────────────────────────────────────────
+# Logs
 *.log
 logs/
 
-# ── Temporary files ──────────────────────────────────────────
+# Temporary files
 *.tmp
 *.temp
 .cache/
 
-# ── What IS tracked (override rules above if needed) ─────────
+# What IS tracked (override rules above if needed)
 # Uncomment below to force-track sample data for demo purposes
 # !data/sample/*.csv
