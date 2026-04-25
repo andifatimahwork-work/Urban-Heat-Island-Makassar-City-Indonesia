@@ -35,7 +35,7 @@ This project presents a **full GeoAI pipeline** for mapping and predicting Urban
 UHI is defined here as the **Land Surface Temperature (LST) difference between urban pixels and a dynamic rural baseline**, computed monthly from January to November 2024 (9 valid months after cloud filtering).
 
 **Why Makassar?**
-Makassar is a tropical coastal city with rapid urban expansion in districts like Biringkanaya and Tamalanrea, significant fish pond (*tambak*) ecosystems, and a strong monsoon climate making it an ideal case study for understanding how **seasonality interacts with urban morphology** to drive UHI dynamics in tropical Southeast Asia.
+Makassar is a tropical coastal city characterized by rapid urban expansion in districts like Biringkanaya and Tamalanrea and unique fish pond (tambak) ecosystems. These diverse geographical and environmental features make it an ideal case study for understanding the multi-faceted variables that drive UHI dynamics in tropical Southeast Asia.
 
 ---
 
