@@ -1,27 +1,61 @@
 A.	What’s Happening in Makassar?
-Imagine the city as a giant heat sponge. Every time we replace trees or fish ponds with concrete and asphalt, the city loses its natural ability to absorb and release heat. Hard surfaces trap heat from the sun all day and release it at night, making urban areas feel much hotter than the surroundings. This is what’s called the Urban Heat Island effect, and Makassar is experiencing it quietly, measurably, and more intensely over time.
-This study looks at Makassar’s surface temperature from space, using Landsat 9 satellites that pass every 16 days, then processes millions of data points with AI to map where the city is hottest and why. The result isn’t just colorful maps. It’s a diagnosis: every part of the city gets a number, and that number can guide decisions.
+Imagine the city as a giant heat sponge. Every time we replace trees or fish ponds with concrete and asphalt, 
+the city loses its natural ability to absorb and release heat. Hard surfaces trap heat from the sun all day 
+and release it at night, making urban areas feel much hotter than the surroundings. 
+This is what’s called the Urban Heat Island effect, and Makassar is experiencing it quietly, measurably, 
+and more intensely over time.
+This study looks at Makassar’s surface temperature from space, using Landsat 9 satellites that pass every 16 days, 
+then processes millions of data points with AI to map where the city is hottest and why. 
+The result isn’t just colorful maps. It’s a diagnosis: every part of the city gets a number, 
+and that number can guide decisions.
 
 B.	Surprising Findings
-On average over the year, Makassar actually isn’t hotter than surrounding areas, in fact it’s slightly cooler by about 0.76°C. Sounds like good news, but it actually points to something more complicated.
-During the dry season, fields, shrubs, and open land on the outskirts heat up extremely, sometimes even hotter than the built-up city center. Winds from the Makassar Strait move through buildings and streets, while open land outside the city gets no protection from the sun. So the city feels “cooler” in comparison. But don’t get it wrong: in September, temperatures can average around 38°C across the region, not because the city is cool, but because everything around it is just as hot.
-In the rainy season, that’s when the real Urban Heat Island shows up. Green areas and fish ponds on the outskirts cool down thanks to rain and evaporation, while concrete and asphalt in the city center keep holding heat. This is when people living in dense areas like Panakkukang, parts of Biringkanaya, and downtown Makassar feel the worst heat, not necessarily because temperatures are highest, but because high humidity makes it feel much more intense.
+On average over the year, Makassar actually isn’t hotter than surrounding areas, in fact it’s slightly cooler by about 0.76°C. 
+Sounds like good news, but it actually points to something more complicated.
+During the dry season, fields, shrubs, and open land on the outskirts heat up extremely, 
+sometimes even hotter than the built-up city center. Winds from the Makassar Strait move through buildings and streets, 
+while open land outside the city gets no protection from the sun. So the city feels “cooler” in comparison. 
+But don’t get it wrong: in September, temperatures can average around 38°C across the region, not because the city is cool, 
+but because everything around it is just as hot. In the rainy season, that’s when the real Urban Heat Island shows up. 
+Green areas and fish ponds on the outskirts cool down thanks to rain and evaporation, while concrete 
+and asphalt in the city center keep holding heat. This is when people living in dense areas like Panakkukang, parts of Biringkanaya, 
+and downtown Makassar feel the worst heat, not necessarily because temperatures are highest, 
+but because high humidity makes it feel much more intense.
 
 C.	Who’s Most Affected?
-The AI model in this study identifies zones that consistently experience the most intense heat throughout the year. These aren’t random, they’re areas that have lost the most trees, ponds, and open land over the past decade, replaced by housing, shop-houses, and commercial zones.
+The AI model in this study identifies zones that consistently experience the most intense heat throughout the year. 
+These aren’t random, they’re areas that have lost the most trees, ponds, and open land over the past decade, 
+replaced by housing, shop-houses, and commercial zones.
 
 D.	Fish Ponds Aren’t Empty Land (They’re the City’s Natural AC)
-One of the strongest findings from the AI analysis: distance to water is one of the top three factors determining how hot an area gets. The closer you are to the sea, rivers, or fish ponds. The cooler it is.
-Makassar has a rare geographic advantage: it borders the Makassar Strait to the west and has extensive aquaculture ponds in the east. These ponds are often seen as “underutilized land” potential housing or industrial zones. But the data says otherwise. Every hectare of pond turned into concrete doesn’t just remove livelihoods. It also removes natural cooling services that haven’t really been valued in economic terms until now.
+One of the strongest findings from the AI analysis: distance to water is one of the top three factors determining how hot an area gets. 
+The closer you are to the sea, rivers, or fish ponds. The cooler it is. Makassar has a rare geographic advantage: 
+it borders the Makassar Strait to the west and has extensive aquaculture ponds in the east. 
+These ponds are often seen as “underutilized land” potential housing or industrial zones. But the data says otherwise. 
+Every hectare of pond turned into concrete doesn’t just remove livelihoods. It also removes natural cooling services that 
+haven’t really been valued in economic terms until now. 
 If Makassar loses these ponds, its heat map over the next 10 years will look very different and much redder.
 
 E.	What Can Be Done?
 This data isn’t just for display, it points to real action.
-First, prioritize greening in the right places. Not just parks in already cool areas, but trees and green spaces strategically planted in extreme heat zones. One well-placed tree can lower local surface temperatures by several degrees.
-Second, treat fish ponds as city infrastructure, not just economic assets. The government needs to factor in their “cooling value” when planning land-use changes. What’s lost isn’t just fish. It’s a natural cooling system no AC can replace.
-Third, create seasonal heat action plans. The study shows Makassar’s heat patterns shift a lot between dry and rainy seasons. That means early warning systems, outdoor work schedules, and health services should follow seasonal patterns, not just daily forecasts.
-Fourth, use this as a baseline. This study captures 2024 conditions. If repeated yearly, it can show whether greening and planning policies are actually working or just look good on paper.
+
+First, prioritize greening in the right places. Not just parks in already cool areas, 
+but trees and green spaces strategically planted in extreme heat zones. 
+One well-placed tree can lower local surface temperatures by several degrees.
+
+Second, treat fish ponds as city infrastructure, not just economic assets. 
+The government needs to factor in their “cooling value” when planning land-use changes. 
+What’s lost isn’t just fish. It’s a natural cooling system no AC can replace.
+
+Third, create seasonal heat action plans. The study shows Makassar’s heat patterns shift a lot between dry 
+and rainy seasons. That means early warning systems, outdoor work schedules, 
+and health services should follow seasonal patterns, not just daily forecasts.
+
+Fourth, use this as a baseline. This study captures 2024 conditions. 
+If repeated yearly, it can show whether greening and planning policies are actually working or just look good on paper.
 
 F.	Closing
-A good city isn’t one that never gets hot. It’s one that understands where the heat is, why it happens, and who feels it the most and then actually does something about it.
+A good city isn’t one that never gets hot. 
+It’s one that understands where the heat is, why it happens, 
+and who feels it the most and then actually does something about it.
 
